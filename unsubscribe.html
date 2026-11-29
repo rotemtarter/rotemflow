@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>הסרה מרשימת התפוצה – Rotem Flow</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#3B1E63">
+<link rel="icon" href="logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --deep:#3B1E63; --plum:#5B2E91; --lavender:#9B72C4; --lilac:#EDE3F7; --blush:#F8E9F1; --ink:#241A33; --muted:#625474; --line:#E6DCF0; --error:#B42318;
+          --grad: linear-gradient(135deg,#3B1E63 0%,#5B2E91 55%,#9B72C4 100%); }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:32px 16px;
+         font-family:"Plus Jakarta Sans","Assistant",Arial,sans-serif; color:var(--ink); overflow-x:clip;
+         background: radial-gradient(60% 50% at 85% 0%, rgba(155,114,196,.22), transparent 70%),
+                     radial-gradient(50% 45% at 10% 100%, rgba(248,214,232,.6), transparent 70%), #FCFAFD; }
+  .card { width:100%; max-width:460px; background:#fff; border:1px solid var(--line); border-radius:26px; padding:34px 28px; box-shadow:0 18px 50px rgba(59,30,99,.12); text-align:center; }
+  .card img { width:130px; height:auto; margin:0 auto 18px; display:block; }
+  h1 { margin:0 0 10px; font-size:26px; font-weight:800; color:#1E1230; letter-spacing:-.01em; }
+  p.lead { margin:0 0 24px; color:var(--muted); font-size:16px; line-height:1.6; }
+  .field { text-align:right; margin-bottom:16px; }
+  label { display:block; font-size:15px; font-weight:600; margin-bottom:7px; }
+  input[type="email"] { width:100%; font:inherit; font-size:16px; padding:13px 16px; border:1.5px solid var(--line); border-radius:14px; background:#FDFCFE; direction:ltr; text-align:right; }
+  input[type="email"]:focus { outline:none; border-color:var(--lavender); box-shadow:0 0 0 4px rgba(155,114,196,.18); }
+  input[aria-invalid="true"] { border-color:var(--error); }
+  .err { display:none; color:var(--error); font-size:14px; margin-top:6px; }
+  .field.invalid .err { display:block; }
+  fieldset { border:0; padding:0; margin:0 0 22px; text-align:right; }
+  legend { font-size:15px; font-weight:600; margin-bottom:8px; }
+  .opt { display:flex; align-items:center; gap:10px; padding:8px 0; font-size:15px; color:var(--muted); cursor:pointer; }
+  .opt input { width:18px; height:18px; accent-color:var(--plum); margin:0; }
+  button { width:100%; font:inherit; font-size:16.5px; font-weight:700; color:#fff; background:var(--grad); border:0; border-radius:14px; padding:15px 20px; cursor:pointer; box-shadow:0 10px 26px rgba(91,46,145,.26); transition:transform .2s; }
+  button:hover { transform:translateY(-2px); }
+  button:disabled { opacity:.65; cursor:default; transform:none; }
+  .form-error { display:none; background:#FEF3F2; color:var(--error); border:1px solid #FBD5D1; border-radius:12px; padding:10px 14px; font-size:14.5px; margin-bottom:16px; }
+  .hp { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); opacity:0; pointer-events:none; }
+  .done { display:none; }
+  .done .mark { width:66px; height:66px; border-radius:50%; margin:0 auto 16px; display:grid; place-items:center; background:linear-gradient(135deg,var(--lilac),var(--blush)); color:var(--plum); }
+  .back { display:inline-block; margin-top:18px; font-size:14.5px; color:var(--plum); text-decoration:none; }
+  .back:hover { text-decoration:underline; }
+  :focus-visible { outline:3px solid var(--lavender); outline-offset:3px; border-radius:8px; }
+</style>
+</head>
+<body>
+  <main class="card">
+    <img src="logo-transparent.png" alt="Rotem Flow" width="130" height="71">
+
+    <form id="unsubForm" novalidate>
+      <h1>הסרה מרשימת התפוצה</h1>
+      <p class="lead">הקלידו את כתובת המייל שלכם, ולא נשלח אליה יותר דיוור.</p>
+
+      <div class="form-error" id="formError" role="alert">משהו השתבש. נסו שוב בעוד רגע, או השיבו "הסר" למייל שקיבלתם.</div>
+
+      <div class="field">
+        <label for="email">כתובת מייל</label>
+        <input type="email" id="email" name="email" autocomplete="email" placeholder="name@company.co.il" required aria-describedby="email-err">
+        <div class="err" id="email-err">נא למלא כתובת מייל תקינה</div>
+      </div>
+
+      <fieldset>
+        <legend>למה? <span style="font-weight:400;color:var(--muted);font-size:13.5px">(לא חובה)</span></legend>
+        <label class="opt"><input type="radio" name="reason" value="לא רלוונטי לי"> לא רלוונטי לי</label>
+        <label class="opt"><input type="radio" name="reason" value="יותר מדי מיילים"> יותר מדי מיילים</label>
+        <label class="opt"><input type="radio" name="reason" value="לא נרשמתי לרשימה"> לא נרשמתי לרשימה</label>
+        <label class="opt"><input type="radio" name="reason" value="אחר"> אחר</label>
+      </fieldset>
+
+      <div class="hp" aria-hidden="true"><label for="website">אתר</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
+
+      <button type="submit" id="submitBtn">הסירו אותי</button>
+    </form>
+
+    <div class="done" id="done" role="status" tabindex="-1">
+      <div class="mark" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+      <h1>הוסרתם מהרשימה</h1>
+      <p class="lead" style="margin:0">לא נשלח אליכם יותר דיוור מ-Rotem Flow. מצטערים על ההפרעה.</p>
+      <a class="back" href="./">לאתר Rotem Flow</a>
+    </div>
+  </main>
+
+<script>
+  // אותה כתובת של סקריפט ה-Google שמשמשת את טופס הלידים
+  const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzupQm5NKApPbkQ56WGUGV7Ut8ceJLwXDLTx8RKsPicRF1zpD6VLqEBZtmGKCCDhAkk1w/exec";
+
+  const form = document.getElementById("unsubForm");
+  const emailEl = document.getElementById("email");
+  const btn = document.getElementById("submitBtn");
+  const formError = document.getElementById("formError");
+  const valid = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
+
+  function check() {
+    const ok = valid(emailEl.value);
+    emailEl.closest(".field").classList.toggle("invalid", !ok);
+    emailEl.setAttribute("aria-invalid", ok ? "false" : "true");
+    return ok;
+  }
+  emailEl.addEventListener("input", () => { if (emailEl.closest(".field").classList.contains("invalid")) check(); });
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    formError.style.display = "none";
+    if (!check()) { emailEl.focus(); return; }
+
+    const reason = (form.querySelector('input[name="reason"]:checked') || {}).value || "";
+    const data = { action: "unsubscribe", email: emailEl.value.trim(), reason, website: form.website.value };
+
+    btn.disabled = true; btn.textContent = "מסיר...";
+    try {
+      await fetch(WEBHOOK_URL, { method: "POST", mode: "no-cors", body: new URLSearchParams(data) });
+      form.style.display = "none";
+      const done = document.getElementById("done");
+      done.style.display = "block"; done.focus();
+    } catch (err) {
+      formError.style.display = "block";
+      btn.disabled = false; btn.textContent = "הסירו אותי";
+    }
+  });
+</script>
+</body>
+</html>
